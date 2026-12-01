@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-quest-mcp"
+version = "1.0.0"
+description = "Serwer MCP dla gry Agent Quest: pobieranie zadań i zapis odpowiedzi do Markdown."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["mcp>=2.3,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+agent-quest-mcp = "agent_quest_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_quest_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: test na prawdziwej stronie gry (sieć); uruchamiany tylko z AGENT_QUEST_LIVE=1"]
