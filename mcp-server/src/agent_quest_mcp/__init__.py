@@ -5,4 +5,4 @@
 - ``server`` — serwer MCP: narzędzia ``fetch_questions`` i ``save_answers``, prompt, ``main()``.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"

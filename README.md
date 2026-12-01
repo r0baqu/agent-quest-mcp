@@ -1,54 +1,54 @@
 # agent-quest-mcp
 
-Narzędzia do gry [Agent Quest](https://rogal12321.github.io/agent-quiz/) (Akademia Agentów):
-pobieranie zadań z gry i zapis odpowiedzi do pliku Markdown. Ta sama funkcja w dwóch formach:
+Serwer MCP do gry [Agent Quest](https://rogal12321.github.io/agent-quiz/): pobiera zadania z gry
+i zapisuje odpowiedzi do pliku Markdown. Odpowiedzi pisze model, z którym rozmawiasz.
 
-| Katalog | Forma | Dla kogo |
-|---|---|---|
-| [`mcp-server/`](mcp-server) | serwer MCP (Python, stdio) | dowolny klient MCP: Claude Code, Claude Desktop, Hermes Agent… |
-| [`hermes-plugin/agent-quest/`](hermes-plugin/agent-quest) | plugin Hermes Agent | tylko Hermes: narzędzia i skill wpięte bezpośrednio |
+## Instalacja: jedna komenda
 
-W obu formach **odpowiedzi pisze model**, z którym rozmawiasz. Narzędzia tylko pobierają zadania
-i zapisują wynik. Nic nie jest wysyłane do gry: ocenę („Sprawdź z AI”) uruchamiasz w grze sam,
-własnym kluczem API.
+Nie klonuj repozytorium, nie pobieraj ZIP-a i nie instaluj Pythona. Wystarczy jedna komenda
+dla Twojego klienta. `C:\quest` to katalog na plik z odpowiedziami; zmień go na swój.
 
-## Jak to działa
+### Hermes
 
-```
-model ──fetch_questions──▶ strona gry (const WORLDS) ──▶ 28 zadań: treść + 4 kryteria
-model pisze odpowiedzi (zasady: prompt / skill)
-model ──save_answers (po jednym dniu)──▶ Agent_Quest_odpowiedzi.md
+```powershell
+hermes mcp add agent-quest --connect-timeout 120 --command uvx --args --from "git+https://github.com/r0baqu/agent-quest-mcp@v1.0.1#subdirectory=mcp-server" agent-quest-mcp --output-dir "C:\quest"
 ```
 
-## Plugin a serwer MCP
+- Na pytanie `Enable all 2 tools?` naciśnij Enter.
+- Potem w Hermesie `/reload-mcp` albo nowa sesja.
+- Pierwsze połączenie trwa do 1,5 minuty (budowa środowiska), stąd `--connect-timeout 120`.
+  Hermes ma własne `uv` i sam podstawia je za `uvx`, a `uv` w razie potrzeby pobiera Pythona.
 
-| | Plugin Hermesa | Serwer MCP |
-|---|---|---|
-| Pobranie zadań | narzędzie `agent_quest_fetch_questions` | narzędzie `fetch_questions` |
-| Zapis odpowiedzi | narzędzie `agent_quest_save_answers` | narzędzie `save_answers` |
-| Procedura i zasady pisania | skill `agent-quest:agent-quest` (`SKILL.md`) | prompt `solve_agent_quest` + instrukcje serwera |
-| Gdzie działa | w procesie Hermesa | osobny proces, klient łączy się przez stdio |
-| Gdzie wolno zapisać | katalog roboczy sesji, z listą zakazanych ścieżek Hermesa | tylko katalog `--output-dir` |
-| Sprawdzenie adresu gry | `is_safe_url` z Hermesa | własne: https i tylko publiczne IP, także po przekierowaniu |
-| Testy | `unittest` | `pytest`, także przez klienta MCP i test na żywo przez stdio |
+### Claude Code
 
-Plik wynikowy ma ten sam format w obu formach, więc jedna może uzupełniać plik drugiej.
+Wymaga `uv` (`winget install --id=astral-sh.uv -e`).
 
-Kiedy co wybrać:
+```powershell
+claude mcp add --scope user agent-quest -- uvx --from "git+https://github.com/r0baqu/agent-quest-mcp@v1.0.1#subdirectory=mcp-server" agent-quest-mcp --output-dir "C:\quest"
+```
 
-- **Tylko Hermes** → plugin. Skill daje modelowi procedurę, a zapis respektuje zabezpieczenia Hermesa.
-- **Inny klient albo kilka klientów** → serwer MCP. Jedna instalacja, konfiguracja w każdym
-  kliencie to kilka linii (przykłady w [`mcp-server/README.md`](mcp-server/README.md)).
+Inni klienci (Claude Desktop) i szybszy start bez `uvx`: [`mcp-server/README.md`](mcp-server/README.md).
 
-## Czego nie ma w repozytorium
+## Użycie
 
-Odpowiedzi do quizu. Pliki `Agent_Quest_odpowiedzi*.md` i `*.answers.md` są w `.gitignore`.
-Repozytorium zawiera narzędzia, nie rozwiązania.
+Napisz do modelu: „Rozwiąż Agent Quest i zapisz odpowiedzi do pliku .md”. Możesz poprosić
+o jeden dzień: „Zrób dzień 2 Agent Quest”.
 
-## Gałęzie
+Model pobiera zadania (`fetch_questions`), pisze odpowiedzi pod kryteria oceny i zapisuje je
+po jednym dniu (`save_answers`) do `C:\quest\Agent_Quest_odpowiedzi.md`. Nic nie trafia do gry:
+ocenę („Sprawdź z AI”) uruchamiasz w grze sam, własnym kluczem API.
 
-- `main`: wersje wydane.
-- `release/vX.Y.Z`: wersja w przygotowaniu, tu trafiają PR-y z gałęzi `feat/*` i `fix/*`.
+## Zawartość repozytorium
+
+| Katalog | Co to jest |
+|---|---|
+| [`mcp-server/`](mcp-server) | serwer MCP (Python, stdio): narzędzia `fetch_questions`, `save_answers` i prompt `solve_agent_quest` |
+| [`hermes-plugin/agent-quest/`](hermes-plugin/agent-quest) | ta sama funkcja jako plugin Hermesa: narzędzia i skill zamiast serwera |
+
+W Hermesie wybierz jedno: serwer MCP albo plugin. Oba naraz dadzą modelowi te same narzędzia
+dwa razy. Plik z odpowiedziami ma w obu ten sam format.
+
+Odpowiedzi do quizu nie są częścią repozytorium (`.gitignore`).
 
 ## Licencja
 
