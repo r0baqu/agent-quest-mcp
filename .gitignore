@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# Sekrety
+.env
+.env.*
+!.env.example
+
+# Wyniki działania narzędzi: odpowiedzi do quizu zostają lokalnie
+Agent_Quest_odpowiedzi*.md
+*.answers.md
+
+# Edytory i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
