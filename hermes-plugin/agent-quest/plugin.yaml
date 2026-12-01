@@ -1,0 +1,8 @@
+name: agent-quest
+version: "1.0.0"
+description: >
+  Agent Quest (Akademia Agentów): pobiera zadania z gry i zapisuje odpowiedzi
+  do pliku Markdown. Odpowiedzi pisze model sesji według skilla agent-quest:agent-quest.
+provides_tools:
+  - agent_quest_fetch_questions
+  - agent_quest_save_answers
