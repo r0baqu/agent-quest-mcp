@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agent-quest-mcp"
-version = "1.0.0"
+version = "1.0.1"
 description = "Serwer MCP dla gry Agent Quest: pobieranie zadań i zapis odpowiedzi do Markdown."
 readme = "README.md"
 requires-python = ">=3.11"
