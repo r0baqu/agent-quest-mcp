@@ -12,10 +12,15 @@ do Markdown. Odpowiedzi pisze model klienta; serwer nie ma własnego LLM ani klu
 
 ## Instalacja przez `uvx` (zalecana)
 
-Jedna komenda, bez klonowania repozytorium. `uvx` pobiera serwer z GitHuba, a w razie potrzeby
-także Pythona. `C:\quest` to katalog na plik z odpowiedziami.
+Zainstaluj [Git](https://git-scm.com/install/windows) i upewnij się, że jest dostępny w `PATH`.
+W PowerShellu uruchom `git --version`. Jeśli polecenie nie działa po instalacji,
+otwórz nowe okno PowerShella i spróbuj ponownie. Git jest wymagany, ponieważ `uvx`
+pobiera serwer ze źródła `git+https://`.
 
-**Hermes** (ma własne `uv`, nic nie instalujesz):
+Nie musisz samodzielnie klonować repozytorium. `uvx` pobiera serwer z GitHuba, a w razie
+potrzeby także Pythona. `C:\quest` to katalog na plik z odpowiedziami.
+
+**Hermes** (ma własne `uv`, więc nie musisz instalować go osobno):
 
 ```powershell
 hermes mcp add agent-quest --connect-timeout 120 --command uvx --args --from "git+https://github.com/r0baqu/agent-quest-mcp@v1.0.1#subdirectory=mcp-server" agent-quest-mcp --output-dir "C:\quest"
@@ -51,7 +56,7 @@ i spróbuj ponownie.
 
 ## Szybszy start: własne środowisko
 
-Wymaga Pythona 3.11+. Serwer startuje w kilka sekund i nie łączy się z GitHubem przy starcie.
+Wymaga Pythona 3.11+ i Gita dostępnego w `PATH`. Serwer startuje w kilka sekund i nie łączy się z GitHubem przy starcie.
 
 ```powershell
 python -m venv "$env:USERPROFILE\.agent-quest-mcp\venv"
