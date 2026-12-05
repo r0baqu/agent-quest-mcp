@@ -5,8 +5,13 @@ i zapisuje odpowiedzi do pliku Markdown. Odpowiedzi pisze model, z którym rozma
 
 ## Instalacja: jedna komenda
 
-Nie klonuj repozytorium, nie pobieraj ZIP-a i nie instaluj Pythona. Wystarczy jedna komenda
-dla Twojego klienta. `C:\quest` to katalog na plik z odpowiedziami; zmień go na swój.
+Zainstaluj [Git](https://git-scm.com/install/windows) i upewnij się, że jest dostępny w `PATH`.
+W PowerShellu uruchom `git --version`. Jeśli polecenie nie działa po instalacji,
+otwórz nowe okno PowerShella i spróbuj ponownie. Git jest wymagany, ponieważ `uvx`
+pobiera serwer ze źródła `git+https://`.
+
+Nie musisz samodzielnie klonować repozytorium ani instalować Pythona. Wybierz komendę
+dla swojego klienta. `C:\quest` to katalog na plik z odpowiedziami; zmień go na swój.
 
 ### Hermes
 
